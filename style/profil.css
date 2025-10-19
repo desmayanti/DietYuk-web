@@ -1,0 +1,67 @@
+/* DIETYUKWEB/.style/profil.css */
+
+/* --- Layout --- */
+.profile-section {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.username-display {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--color-matcha);
+    display: block;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--color-light-matcha);
+}
+
+.profile-form {
+    text-align: left;
+}
+
+.input-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-section-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-dark-text);
+    padding: 10px 0;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.note-text {
+    font-size: 0.8em;
+    color: #888;
+    margin-top: 5px;
+    display: block;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 12px; 
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    background-color: white;
+}
+
+/* Pesan Sukses/Error */
+.message-area {
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 12px;
+    font-weight: 500;
+    text-align: center;
+    min-height: 40px; /* Jaga agar tinggi tetap */
+}

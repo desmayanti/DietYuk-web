@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Minum Air | Dietyuk 🍵</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../style/main.css">
+    <link rel="stylesheet" href="../style/navbar.css"> 
+    <link rel="stylesheet" href="../style/jadwal_minum.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="logo-text">Dietyuk 🍵</div>
+            <nav class="nav-links">
+                <a href="dashboard.html">🏠 Dashboard</a>
+                <a href="info_makanan.html">🍏 Info Makanan Diet</a>
+                <a href="info_olahraga.html">💪 Info Olahraga Harian</a>
+                <a href="jadwal_minum.html" class="active">💧 Jadwal Minum</a>
+                <a href="progres.html">📈 Hasil Progres</a>
+                <a href="rekomendasi.html">🍽️ Rekomendasi Makanan</a>
+                <a href="cek_kesehatan.html">🩺 Cek Kesehatan (BMI)</a>
+            </nav>
+            
+            <div class="spacer"></div>
+
+            <nav class="nav-links">
+                <a href="profil.html">👤 Profil</a>
+                <a href="../pengaturan.html">⚙️ Pengaturan Akun</a>
+            </nav>
+            
+            <div class="logout-btn-container">
+                <button onclick="logout()">Keluar</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h2>💧 Pelacak Air Minum Harian</h2>
+                <p>Capai target hidrasi Anda hari ini untuk kesehatan optimal.</p>
+            </header>
+            
+            <section class="water-tracker-section card">
+                <h3>Progres Hidrasi</h3>
+                
+                <div class="water-progress-display">
+                    <div class="water-circle-container">
+                        <div id="waterFill" class="water-fill"></div>
+                        <div class="progress-overlay">
+                            <span id="progressPercentage">0%</span>
+                            <small id="progressMl">0 ml</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="water-target-info">
+                    Target Harian: <strong id="waterTargetDisplay">2000</strong> ml
+                    <p id="completionMessage" style="font-size: 0.9em; margin-top: 10px;"></p>
+                </div>
+
+                <div class="add-water-controls">
+                    <input type="number" id="waterAmount" value="250" min="100" step="50">
+                    <button class="btn-primary" id="addWaterBtn">
+                        Tambah Air <span id="addAmountBtn">250 ml</span>
+                    </button>
+                </div>
+                
+                <button class="btn-reset" id="resetWaterBtn">
+                    Reset Hari Ini
+                </button>
+            </section>
+            
+            <section class="log-section">
+                </section>
+        </main>
+    </div>
+
+    <script src="../script/auth.js"></script>
+    <script src="../script/main.js"></script>
+    <script src="../script/jadwal_minum.js"></script>
+</body>
+</html>

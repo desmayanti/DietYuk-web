@@ -1,0 +1,95 @@
+/* DIETYUKWEB/.style/rekomendasi.css */
+
+/* --- General Content Alignment --- */
+.main-content {
+    margin-left: 250px;
+    flex-grow: 1;
+    padding: 30px;
+}
+
+/* --- Filter Section --- */
+.recommendation-filter {
+    margin-bottom: 30px;
+}
+
+.filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter-btn {
+    /* Menggunakan styling yang sama seperti tombol filter sebelumnya */
+    background-color: white;
+    color: var(--color-dark-text);
+    border: 1px solid #ddd;
+    padding: 10px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.filter-btn.active {
+    background-color: var(--color-matcha);
+    color: var(--color-bone-white);
+    border-color: var(--color-matcha);
+}
+
+/* --- Recommendation Grid Layout --- */
+.grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+/* --- Recommendation Card Styling --- */
+.recommendation-card {
+    padding: 0;
+    overflow: hidden;
+    line-height: 1.5;
+}
+
+.card-header {
+    padding: 20px;
+    color: white;
+}
+
+.card-header h4 {
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+}
+
+.card-header .tag {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card-body h5 {
+    color: var(--color-dark-text);
+    margin-bottom: 10px;
+}
+
+.menu-list {
+    list-style: none;
+    padding-left: 0;
+    font-size: 0.95rem;
+}
+
+.menu-list li {
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--color-bone-white);
+}
+
+.menu-list li:last-child {
+    border-bottom: none;
+}

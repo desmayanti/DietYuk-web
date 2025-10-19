@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Kalori Harian | Dietyuk 🍎</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="../style/main.css">
+    <link rel="stylesheet" href="../style/dashboard.css"> 
+    <link rel="stylesheet" href="../style/log_kalori.css"> <link rel="stylesheet" href="../style/responsive.css"> 
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="logo-area">Dietyuk 🍵</div>
+        <nav class="main-nav">
+            <a href="dashboard.html"><i class="fas fa-home"></i> Beranda</a>
+            <a href="progres.html"><i class="fas fa-chart-line"></i> Jurnal Progres</a>
+            <a href="info_makanan.html"><i class="fas fa-utensils"></i> Panduan Nutrisi</a>
+            <a href="log_kalori.html" class="active"><i class="fas fa-apple-alt"></i> Log Kalori Harian</a>
+            <a href="info_olahraga.html"><i class="fas fa-dumbbell"></i> Panduan Olahraga</a> 
+            <a href="cek_kesehatan.html"><i class="fas fa-heartbeat"></i> Cek Kesehatan</a>
+            <a href="pengaturan.html"><i class="fas fa-cog"></i> Konfigurasi Akun</a>
+            <a href="#" class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar</a>
+        </nav>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+        <header class="page-header animated-fade-in">
+            <h2>Pencatatan Kalori Harian</h2>
+            <p>Catat makanan Anda dan pantau sisa jatah kalori Anda hari ini.</p>
+        </header>
+
+        <section class="log-grid">
+            
+            <div class="summary-card calorie-summary card animated-fade-in animated-delay-1">
+                <h3>Jatah Kalori Harian</h3>
+                <div class="calorie-data">
+                    <div class="progress-ring">
+                        <svg width="120" height="120">
+                            <circle class="ring-bg" cx="60" cy="60" r="54"></circle>
+                            <circle class="ring-progress" id="ringProgress" cx="60" cy="60" r="54"></circle>
+                        </svg>
+                        <div class="value-text">
+                            <span id="caloriesRemaining">1250</span>
+                            <span class="unit">kkal tersisa</span>
+                        </div>
+                    </div>
+                    <div class="calorie-details">
+                        <p>Target: <span id="targetCalorie">1800 kkal</span></p>
+                        <p class="consumed">Dikonsumsi: <span id="consumedCalorie">550 kkal</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="add-food-card card animated-fade-in animated-delay-2">
+                <h3><i class="fas fa-plus-circle matcha-text"></i> Tambah Makanan Baru</h3>
+                <form id="foodLogForm">
+                    <div class="form-group">
+                        <label for="foodName">Nama Makanan</label>
+                        <input type="text" id="foodName" placeholder="Contoh: Nasi Goreng, Apel" required>
+                    </div>
+                    <div class="form-group half-width-group">
+                        <div class="form-group-half">
+                            <label for="calorieValue">Kalori (kkal)</label>
+                            <input type="number" id="calorieValue" min="1" required>
+                        </div>
+                        <div class="form-group-half">
+                            <label for="foodMeal">Waktu Makan</label>
+                            <select id="foodMeal" required>
+                                <option value="Sarapan">Sarapan</option>
+                                <option value="Makan Siang">Makan Siang</option>
+                                <option value="Makan Malam">Makan Malam</option>
+                                <option value="Snack">Snack</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fas fa-check-circle"></i> Catat Makanan</button>
+                </form>
+            </div>
+            
+            <div class="history-card card animated-fade-in animated-delay-3">
+                <h3><i class="fas fa-list-alt matcha-text"></i> Riwayat Makanan</h3>
+                <ul class="food-list" id="foodLogList">
+                    <li class="food-item" data-calorie="350">
+                        <span class="food-meal-tag">Sarapan</span>
+                        <span class="food-name">Telur Orak-arik & Roti Gandum</span>
+                        <span class="food-calorie">350 kkal</span>
+                        <button class="btn-delete"><i class="fas fa-times"></i></button>
+                    </li>
+                    <li class="food-item" data-calorie="200">
+                        <span class="food-meal-tag">Snack</span>
+                        <span class="food-name">Smoothie Pisang Matcha</span>
+                        <span class="food-calorie">200 kkal</span>
+                        <button class="btn-delete"><i class="fas fa-times"></i></button>
+                    </li>
+                    </ul>
+            </div>
+            
+        </section>
+    </main>
+
+    <script src="../script/auth.js"></script> 
+    <script src="../script/log_kalori.js"></script> </body>
+</html>

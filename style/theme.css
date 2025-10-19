@@ -1,0 +1,55 @@
+/* DIETYUKWEB/style/theme.css - Variabel Global untuk Estetika Premium Matcha */
+
+:root {
+    /* ======================================= */
+    /* 1. PALET WARNA UTAMA (Matcha Palette) */
+    /* ======================================= */
+    
+    /* Hijau Matcha Utama - Digunakan untuk tombol primer dan aksen utama */
+    --color-matcha: #7FB069;     
+    
+    /* Hijau Muda/Mint - Digunakan untuk latar belakang elemen yang menonjol atau hover */
+    --color-light-matcha: #DCE8D7;
+    
+    /* Hijau Gelap - Digunakan untuk teks header atau ikon yang kuat */
+    --color-dark-matcha: #557A46;  
+    
+    /* Merah Error/Danger */
+    --color-danger: #E74C3C;
+    
+    /* ======================================= */
+    /* 2. WARNA LATAR BELAKANG & TEKS */
+    /* ======================================= */
+    
+    /* Latar Belakang Utama (Sangat Cerah, dipadukan dengan motif di main.css) */
+    --color-background: #FAFAFA;
+    
+    /* Putih Tulang/Off-white - Digunakan untuk latar belakang sidebar atau card progress */
+    --color-bone-white: #F4F8F1; 
+
+    /* Teks Utama (Deep Charcoal) - Kontras tinggi dan premium */
+    --color-dark-text: #25333A;   
+    
+    /* Teks Sekunder (Abu-abu Sedang) - Untuk body text dan label */
+    --color-medium-text: #607D8B; 
+
+    /* ======================================= */
+    /* 3. UNIVERSAL STYLING (Radius & Shadow) */
+    /* ======================================= */
+
+    /* Radius Sudut (Memberikan kesan modern yang lembut) */
+    --border-radius-sm: 8px;
+    --border-radius-md: 12px;
+    --border-radius-lg: 18px; /* Digunakan pada Card */
+    
+    /* Shadow Premium (Untuk efek melayang di Card dan Element Interaktif) */
+    
+    /* Shadow Halus (Soft Lift) */
+    --shadow-soft: 0 10px 30px rgba(37, 51, 58, 0.08); 
+    
+    /* Shadow Dalam (Deep Lift, saat di-hover) */
+    --shadow-deep: 0 20px 60px rgba(37, 51, 58, 0.15); 
+    
+    /* Shadow Aksen Matcha */
+    --shadow-matcha-accent: 0 8px 25px rgba(127, 176, 105, 0.5); 
+}

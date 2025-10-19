@@ -1,0 +1,126 @@
+/* DIETYUKWEB/style/pengaturan.css - ESTETIKA PENGATURAN AKUN FINAL PREMIUM */
+
+/* ======================================= */
+/* 1. TAB NAVIGATION (Premium & Clean) */
+/* ======================================= */
+.settings-tabs {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px; /* Jarak antar tombol tab */
+    margin-bottom: 30px;
+    padding: 10px;
+    background-color: white; /* Kontras dengan background page */
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-soft); /* Menggunakan shadow dari main.css */
+}
+
+.tab-button {
+    flex-grow: 0; /* Jangan paksakan tumbuh, sesuaikan konten */
+    background: none;
+    border: none;
+    padding: 12px 25px; /* Padding yang nyaman */
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-medium-text);
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transisi smooth */
+    border-radius: var(--border-radius-md);
+    text-align: center;
+}
+
+.tab-button:hover {
+    background-color: var(--color-bone-white);
+    color: var(--color-dark-text);
+    transform: translateY(-1px); /* Efek angkat halus */
+}
+
+/* Tampilan Tab Aktif */
+.tab-button.active {
+    background-color: var(--color-matcha);
+    color: white;
+    box-shadow: 0 4px 15px rgba(127, 176, 105, 0.4);
+    transform: translateY(-2px); /* Lebih menonjol */
+}
+.tab-button.active i {
+    color: white;
+}
+
+.tab-button i {
+    margin-right: 10px;
+    font-size: 1.05rem;
+    transition: color 0.3s;
+    color: var(--color-matcha); /* Ikon default berwarna Matcha */
+}
+
+
+/* ======================================= */
+/* 2. KONTEN TAB (Menggunakan Card Estetik) */
+/* ======================================= */
+.settings-tab-content {
+    padding: 35px 40px; /* Padding lebih dalam */
+    /* Menggunakan kelas .card dari main.css */
+    border-top: 5px solid var(--color-matcha); /* Aksen warna tema */
+    border-radius: var(--border-radius-lg);
+}
+
+.settings-tab-content h3 {
+    font-size: 1.6rem;
+    color: var(--color-dark-text);
+    margin-bottom: 30px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    font-weight: 700;
+}
+
+/* Penataan Form Umum (Menggunakan form-group dari main.css) */
+.settings-tab-content form {
+    max-width: 600px; /* Batasi lebar form untuk keterbacaan */
+}
+
+/* Tombol */
+.settings-tab-content .btn-primary {
+    margin-top: 25px;
+    padding: 12px 30px;
+    font-size: 1rem;
+}
+
+
+/* ======================================= */
+/* 3. PREFERENSI (Checkboxes) */
+/* ======================================= */
+#preferences .form-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#preferences input[type="checkbox"] {
+    /* Desain checkbox kustom (opsional, jika Anda menggunakan library kustom) */
+    width: 20px;
+    height: 20px;
+    accent-color: var(--color-matcha); /* Mengubah warna default checkbox ke Matcha */
+}
+
+#preferences label {
+    font-weight: 500;
+    color: var(--color-dark-text);
+    margin-bottom: 0;
+}
+
+/* ======================================= */
+/* 4. RESPONSIVE */
+/* ======================================= */
+@media (max-width: 768px) {
+    .settings-tabs {
+        flex-wrap: wrap; /* Izinkan tab turun ke baris baru */
+        gap: 5px;
+    }
+    .tab-button {
+        flex-basis: 48%; /* Bagi menjadi dua kolom di HP */
+        margin: 5px 0;
+    }
+    .settings-tab-content {
+        padding: 25px;
+    }
+}

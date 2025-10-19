@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jurnal Progres | Dietyuk 📈</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="../style/main.css">
+    <link rel="stylesheet" href="../style/dashboard.css">
+    <link rel="stylesheet" href="../style/progres.css"> <link rel="stylesheet" href="../style/responsive.css"> 
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="logo-area">Dietyuk 🍵</div>
+        <nav class="main-nav">
+            <a href="dashboard.html"><i class="fas fa-home"></i> Beranda</a>
+            <a href="progres.html" class="active"><i class="fas fa-chart-line"></i> Jurnal Progres</a>
+            <a href="info_makanan.html"><i class="fas fa-utensils"></i> Panduan Nutrisi</a>
+            <a href="info_olahraga.html"><i class="fas fa-dumbbell"></i> Panduan Olahraga</a> 
+            <a href="pengaturan.html"><i class="fas fa-cog"></i> Konfigurasi Akun</a>
+            <a href="#" class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar</a>
+        </nav>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+        <header class="page-header animated-fade-in">
+            <h2>Jurnal Progres & Pencapaian</h2>
+            <p>Pantau perjalanan diet Anda dengan data visual yang jelas dan riwayat lengkap.</p>
+        </header>
+
+        <section class="progress-summary-grid animated-fade-in animated-delay-1">
+            <div class="summary-card progress-summary-card card">
+                <div class="icon-box matcha-bg"><i class="fas fa-weight"></i></div>
+                <div class="data-info">
+                    <div class="value">68.5 kg</div>
+                    <div class="label">Berat Badan Saat Ini</div>
+                </div>
+            </div>
+
+            <div class="summary-card progress-summary-card card">
+                <div class="icon-box"><i class="fas fa-bullseye"></i></div>
+                <div class="data-info">
+                    <div class="value">75%</div>
+                    <div class="label">Target Tercapai</div>
+                </div>
+            </div>
+
+            <div class="summary-card progress-summary-card card">
+                <div class="icon-box"><i class="fas fa-fire"></i></div>
+                <div class="data-info">
+                    <div class="value">2,100 kkal</div>
+                    <div class="label">Total Kalori Dibakar (Minggu Ini)</div>
+                </div>
+            </div>
+            
+        </section>
+
+        <section class="progress-chart-area">
+            <div class="chart-container progress-chart-main card animated-fade-in animated-delay-2">
+                <h3>Grafik Perubahan Berat Badan</h3>
+                <canvas id="weightChart"></canvas>
+            </div>
+            
+            <div class="activity-log-card card animated-fade-in animated-delay-3">
+                <h3>Riwayat Log Terbaru</h3>
+                <ul class="activity-list" id="activityLogList">
+                    <li class="log-item log-weight">
+                        <i class="fas fa-arrow-down log-icon success"></i>
+                        Berat turun menjadi 68.5 kg.
+                        <span class="log-date">15 Okt</span>
+                    </li>
+                    <li class="log-item log-exercise">
+                        <i class="fas fa-running log-icon info"></i>
+                        Sesi lari 30 menit selesai. Kalori terbakar: 350 kkal.
+                        <span class="log-date">14 Okt</span>
+                    </li>
+                    <li class="log-item log-goal">
+                        <i class="fas fa-trophy log-icon primary"></i>
+                        Target 1: Berat 69 kg tercapai!
+                        <span class="log-date">10 Okt</span>
+                    </li>
+                </ul>
+                <button class="btn-primary btn-view-all">Lihat Semua Riwayat</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="../script/auth.js"></script> 
+    <script src="../script/progres.js"></script> </body>
+</html>

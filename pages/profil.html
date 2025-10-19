@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Saya | Dietyuk 🍵</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../style/main.css">
+    <link rel="stylesheet" href="../style/navbar.css"> 
+    <link rel="stylesheet" href="../style/profil.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="logo-text">Dietyuk 🍵</div>
+            <nav class="nav-links">
+                <a href="dashboard.html">🏠 Dashboard</a>
+                <a href="info_makanan.html">🍏 Info Makanan Diet</a>
+                <a href="info_olahraga.html">💪 Info Olahraga Harian</a>
+                <a href="jadwal_minum.html">💧 Jadwal Minum</a>
+                <a href="progres.html">📈 Hasil Progres</a>
+                <a href="rekomendasi.html">🍽️ Rekomendasi Makanan</a>
+                <a href="cek_kesehatan.html">🩺 Cek Kesehatan (BMI)</a>
+            </nav>
+            
+            <div class="spacer"></div>
+
+            <nav class="nav-links">
+                <a href="profil.html" class="active">👤 Profil</a>
+                <a href="../pengaturan.html">⚙️ Pengaturan Akun</a>
+            </nav>
+            
+            <div class="logout-btn-container">
+                <button onclick="logout()">Keluar</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h2>👤 Profil Saya</h2>
+                <p>Kelola dan perbarui data diri Anda yang digunakan untuk perhitungan diet.</p>
+            </header>
+            
+            <section class="profile-section card">
+                <div class="profile-header">
+                    <span class="username-display" id="profileUsername">--</span>
+                </div>
+                
+                <form id="profileForm" class="profile-form">
+                    <div class="form-section-title">Data Fisik</div>
+                    <div class="input-grid-2">
+                        <div class="form-group">
+                            <label for="beratAwal">Berat Badan Saat Ini (kg)</label>
+                            <input type="number" id="beratAwal" required min="30" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="tinggi">Tinggi Badan (cm)</label>
+                            <input type="number" id="tinggi" required min="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="targetBB">Target Berat Badan (kg)</label>
+                            <input type="number" id="targetBB" required min="30" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Jenis Kelamin</label>
+                            <select id="gender">
+                                <option value="pria">Pria</option>
+                                <option value="wanita">Wanita</option>
+                                <option value="lain">Lainnya</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section-title" style="margin-top: 30px;">Target Harian</div>
+                    <div class="input-grid-2">
+                         <div class="form-group">
+                            <label for="airMinumTarget">Target Air Minum (ml)</label>
+                            <input type="number" id="airMinumTarget" required min="1000" step="100" placeholder="2000">
+                        </div>
+                         <div class="form-group">
+                            <label for="calorieTarget">Target Kalori Harian (kkal)</label>
+                            <input type="number" id="calorieTarget" required min="1000" step="50" placeholder="2000">
+                            <small class="note-text">Catatan: Target Kalori tidak otomatis dihitung.</small>
+                        </div>
+                    </div>
+                    
+                    <div id="profileMessage" class="message-area"></div>
+                    
+                    <button type="submit" class="btn-primary" style="margin-top: 30px; width: 100%;">
+                        Simpan Perubahan
+                    </button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script src="../script/auth.js"></script>
+    <script src="../script/main.js"></script>
+    <script src="../script/profil.js"></script>
+</body>
+</html>

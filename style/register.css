@@ -1,0 +1,121 @@
+/* DIETYUKWEB/style/login.css - ESTETIKA HALAMAN LOGIN & REGISTRASI (DITINGKATKAN) */
+
+/* ======================================= */
+/* 1. LAYOUT FULL-SCREEN */
+/* ======================================= */
+.login-body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center; 
+    justify-content: center; 
+    padding: 30px; /* Padding lebih besar */
+    background-color: var(--color-background);
+    
+    /* Memastikan motif dari main.css terlihat di background body */
+}
+
+.login-container {
+    max-width: 480px; /* Diperlebar sedikit agar lebih mewah */
+    width: 100%;
+    
+    /* Efek 3D/Shadow yang lebih menonjol */
+    transform: perspective(1px) translateZ(0);
+    transition: all 0.4s ease-out;
+}
+
+.login-container:hover {
+    transform: perspective(1px) translateZ(0) translateY(-5px);
+}
+
+/* ======================================= */
+/* 2. KARTU LOGIN/REGISTER (JORE) */
+/* ======================================= */
+.login-card {
+    padding: 50px; /* Padding lebih besar */
+    text-align: center;
+    border-top: 8px solid var(--color-matcha); /* Border lebih tebal */
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1); /* Shadow lebih dalam */
+    background-color: white; 
+}
+
+.logo-area-login {
+    font-size: 2.5rem; /* Logo lebih besar */
+    font-weight: 900;
+    color: var(--color-dark-matcha);
+    margin-bottom: 5px;
+}
+
+.login-header h2 {
+    font-size: 2rem; /* Heading lebih besar */
+    margin-top: 10px;
+}
+
+.login-header p {
+    font-size: 1rem;
+    color: var(--color-medium-text);
+}
+
+/* ======================================= */
+/* 3. FORM DETAIL */
+/* ======================================= */
+.form-group {
+    margin-bottom: 30px; /* Jarak antar input lebih jauh */
+}
+.form-group i {
+    color: var(--color-dark-matcha);
+    margin-right: 8px;
+}
+
+.forgot-password {
+    text-align: right;
+    font-size: 0.95rem;
+    margin-top: -15px; 
+    margin-bottom: 30px;
+}
+
+.btn-login {
+    width: 100%;
+    margin-top: 15px;
+    /* Styling tombol diwarisi dari main.css dan sudah sangat Jore */
+}
+
+/* ======================================= */
+/* 4. LINK DAFTAR & KREDIT */
+/* ======================================= */
+.register-link {
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid #e0e0e0;
+    font-size: 1rem;
+    color: var(--color-medium-text);
+}
+
+.login-footer-credit {
+    margin-top: 25px;
+    font-size: 0.8rem;
+    color: var(--color-medium-text);
+    opacity: 0.8;
+}
+.login-footer-credit strong {
+    color: var(--color-dark-text);
+}
+
+/* ======================================= */
+/* 5. RESPONSIVE */
+/* ======================================= */
+@media (max-width: 550px) {
+    .login-container {
+        max-width: 100%;
+    }
+    .login-card {
+        padding: 30px 25px;
+        border-top: 5px solid var(--color-matcha);
+    }
+    .logo-area-login {
+        font-size: 2rem;
+    }
+    .login-header h2 {
+        font-size: 1.7rem;
+    }
+}

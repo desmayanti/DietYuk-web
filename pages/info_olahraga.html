@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panduan Olahraga | Dietyuk 🏋️</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="../style/main.css">
+    <link rel="stylesheet" href="../style/dashboard.css">
+    <link rel="stylesheet" href="../style/info_olahraga.css"> <link rel="stylesheet" href="../style/responsive.css"> 
+    
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="logo-area">Dietyuk 🍵</div>
+        <nav class="main-nav">
+            <a href="dashboard.html"><i class="fas fa-home"></i> Beranda</a>
+            <a href="progress.html"><i class="fas fa-chart-line"></i> Jurnal Progres</a>
+            <a href="info_makanan.html"><i class="fas fa-utensils"></i> Panduan Nutrisi</a>
+            <a href="info_olahraga.html" class="active"><i class="fas fa-dumbbell"></i> Panduan Olahraga</a> 
+            <a href="pengaturan.html"><i class="fas fa-cog"></i> Konfigurasi Akun</a>
+            <a href="#" class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar</a>
+        </nav>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+        <header class="page-header">
+            <h2>Panduan Olahraga & Pembakaran Kalori</h2>
+            <p>Daftar rekomendasi aktivitas fisik dan estimasi kalori yang dibakar, hitungan berdasarkan rata-rata 30 menit.</p>
+        </header>
+
+        <section class="exercise-info-section animated-fade-in">
+            <div class="alert-info">
+                <i class="fas fa-info-circle"></i> Estimasi kalori dapat bervariasi tergantung berat badan dan intensitas. Konsultasikan dengan profesional!
+            </div>
+
+            <div class="exercise-category-card card">
+                <h3><i class="fas fa-fire matcha-text"></i> Kardio Intensitas Tinggi (Maksimal Pembakaran)</h3>
+                <div class="table-responsive">
+                    <table class="exercise-table">
+                        <thead>
+                            <tr>
+                                <th>Jenis Latihan</th>
+                                <th class="text-center">Kalori Dibakar (Kkal)</th>
+                                <th class="text-center">Durasi Rata-rata</th>
+                            </tr>
+                        </thead>
+                        <tbody id="high_intensity-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="exercise-category-card card">
+                <h3><i class="fas fa-running matcha-text"></i> Kardio Intensitas Sedang (Jantung Sehat)</h3>
+                <div class="table-responsive">
+                    <table class="exercise-table">
+                        <thead>
+                            <tr><th>Jenis Latihan</th><th class="text-center">Kalori Dibakar (Kkal)</th><th class="text-center">Durasi Rata-rata</th></tr>
+                        </thead>
+                        <tbody id="medium_intensity-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="exercise-category-card card">
+                <h3><i class="fas fa-weight-hanging matcha-text"></i> Kekuatan & Stabilitas (Membangun Otot)</h3>
+                <div class="table-responsive">
+                    <table class="exercise-table">
+                        <thead>
+                            <tr><th>Jenis Latihan</th><th class="text-center">Kalori Dibakar (Kkal)</th><th class="text-center">Durasi Rata-rata</th></tr>
+                        </thead>
+                        <tbody id="strength_stability-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="../.script/auth.js"></script> 
+    <script src="../.data/exerciseData.js"></script> <script src="../.script/info_olahraga.js"></script> </body>
+</html>

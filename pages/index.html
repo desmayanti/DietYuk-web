@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda Dashboard | Dietyuk 🍵</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="../style/main.css">
+    <link rel="stylesheet" href="../style/dashboard.css">
+    <link rel="stylesheet" href="../style/responsive.css"> 
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    
+</head>
+<body>
+    <aside class="sidebar animated-fade-in animated-delay-0" id="sidebar">
+        <div class="logo-area">Dietyuk 🍵</div>
+        <nav class="main-nav">
+            <a href="dashboard.html" class="active"><i class="fas fa-home"></i> Beranda</a>
+            <a href="progres.html"><i class="fas fa-chart-line"></i> Jurnal Progres</a>
+            <a href="info_makanan.html"><i class="fas fa-utensils"></i> Panduan Nutrisi</a>
+            <a href="log_kalori.html"><i class="fas fa-apple-alt"></i> Log Kalori Harian</a>
+            <a href="info_olahraga.html"><i class="fas fa-dumbbell"></i> Panduan Olahraga</a> 
+            <a href="cek_kesehatan.html"><i class="fas fa-heartbeat"></i> Cek Kesehatan</a>
+            <a href="pengaturan.html"><i class="fas fa-cog"></i> Konfigurasi Akun</a>
+            <a href="#" class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar</a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <p>Dibuat dan Dirancang oleh</p>
+            <strong>Keysha PPLG 2 2025</strong>
+            <span class="version">Dietyuk v1.0 | Final Project</span>
+        </div>
+
+    </aside>
+
+    <main class="main-content" id="mainContent">
+        <header class="page-header animated-fade-in animated-delay-1">
+            <h2>Selamat Datang Kembali, MatchaLover!</h2>
+            <p>Ringkasan harian dan statistik kunci perjalanan kesehatan Anda.</p>
+        </header>
+
+        <section class="dashboard-grid animated-fade-in animated-delay-2">
+            
+            <div class="summary-card card">
+                <div class="icon-box"><i class="fas fa-apple-alt"></i></div>
+                <div class="data-info">
+                    <div class="value matcha-text">850/1800</div>
+                    <div class="label">Kalori Hari Ini (kkal)</div>
+                </div>
+            </div>
+
+            <div class="summary-card card">
+                <div class="icon-box"><i class="fas fa-bullseye"></i></div>
+                <div class="data-info">
+                    <div class="value">68.5 kg</div>
+                    <div class="label">Berat Badan Saat Ini</div>
+                </div>
+            </div>
+
+            <div class="summary-card card">
+                <div class="icon-box"><i class="fas fa-tint"></i></div>
+                <div class="data-info">
+                    <div class="value">50%</div>
+                    <div class="label">Target Air Minum (Liter)</div>
+                </div>
+            </div>
+
+            <div class="summary-card card">
+                <div class="icon-box"><i class="fas fa-running"></i></div>
+                <div class="data-info">
+                    <div class="value">150 mnt</div>
+                    <div class="label">Olahraga Minggu Ini</div>
+                </div>
+            </div>
+            
+        </section>
+
+        <section class="main-charts-area animated-fade-in animated-delay-3">
+            
+            <div class="chart-card full-width card">
+                <h3><i class="fas fa-chart-area matcha-text"></i> Perbandingan Kalori Mingguan</h3>
+                <div style="height: 350px;">
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-card card progress-container">
+                <h3><i class="fas fa-tasks matcha-text"></i> Progress Nutrisi Harian</h3>
+                
+                <div class="progress-item">
+                    <div class="progress-header"><span>Protein</span><span>50%</span></div>
+                    <div class="progress-bar-base"><div class="progress-bar-fill" style="width: 50%;"></div></div>
+                </div>
+
+                <div class="progress-item">
+                    <div class="progress-header"><span>Karbohidrat</span><span>75%</span></div>
+                    <div class="progress-bar-base"><div class="progress-bar-fill" style="width: 75%;"></div></div>
+                </div>
+
+                <div class="progress-item">
+                    <div class="progress-header"><span>Lemak</span><span>30%</span></div>
+                    <div class="progress-bar-base"><div class="progress-bar-fill" style="width: 30%;"></div></div>
+                </div>
+
+                <a href="log_kalori.html" class="btn-primary btn-link" style="margin-top: 20px; width: 100%; display: inline-block; text-align: center; z-index: 5;">
+                    <i class="fas fa-plus"></i> Log Makanan
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script src="../script/auth.js"></script> 
+    <script src="../script/dashboard.js"></script>
+    
+</body>
+</html>

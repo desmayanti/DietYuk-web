@@ -1,0 +1,104 @@
+/* DIETYUKWEB/style/info_olahraga.css - KODE FINAL TABEL OLAHRAGA YANG RAPI DAN ESTETIK */
+
+/* --- 1. Struktur Halaman Olahraga --- */
+.exercise-info-section {
+    padding: 20px 0; 
+}
+
+.exercise-category-card {
+    margin-bottom: 35px;
+    padding: 30px;
+}
+
+.exercise-category-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--color-light-matcha);
+    padding-bottom: 10px;
+    color: var(--color-dark-text);
+}
+
+
+/* --- 2. Styling Tabel Olahraga (FOKUS KOREKSI KERAPIHAN) --- */
+.table-responsive {
+    overflow-x: auto; /* Memastikan tabel bisa digeser pada layar kecil */
+    width: 100%;
+}
+
+.exercise-table {
+    width: 100%;
+    border-collapse: collapse; /* PENTING: Mengatasi masalah keruntuhan tabel */
+    border-spacing: 0; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Memberi shadow halus pada keseluruhan tabel */
+    border-radius: 12px; /* Memberi sudut membulat */
+    overflow: hidden; /* Penting agar border-radius berfungsi pada children */
+}
+
+/* Header Tabel */
+.exercise-table thead th {
+    background-color: var(--color-light-matcha);
+    color: var(--color-dark-text);
+    padding: 14px 15px; /* Padding lebih besar */
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    position: sticky; 
+    top: 0;
+    z-index: 5;
+    text-align: left;
+}
+
+/* Alignment Khusus Header */
+.exercise-table thead th:not(:first-child) {
+    text-align: center;
+}
+
+/* Body Tabel (Isi Data) */
+.exercise-table tbody tr {
+    background-color: white;
+    transition: background-color 0.2s;
+    border-bottom: 1px solid #f0f0f0; /* Garis pemisah antar baris yang sangat tipis */
+}
+
+/* Hover di Baris */
+.exercise-table tbody tr:hover {
+    background-color: #e9f7e5; /* Warna hijau muda saat di-hover */
+    cursor: default;
+}
+.exercise-table tbody tr:last-child {
+    border-bottom: none; /* Hilangkan garis di baris terakhir */
+}
+
+
+/* Sel Data (TD) */
+.exercise-table tbody td {
+    padding: 15px 15px;
+    border: none;
+    font-size: 0.95rem;
+    color: #444;
+    vertical-align: middle; 
+}
+
+/* Kolom Nama Olahraga (Lebih Menonjol) */
+.exercise-table tbody tr td:first-child {
+    font-weight: 600;
+    color: var(--color-dark-text);
+    text-align: left !important;
+}
+
+/* Alignment Text (Untuk data numerik) */
+.text-center {
+    text-align: center !important;
+}
+
+/* Penyesuaian Responsif */
+@media (max-width: 600px) {
+    .exercise-category-card {
+        padding: 15px;
+    }
+    .exercise-table thead th, .exercise-table tbody td {
+        font-size: 0.75rem;
+        padding: 10px 8px;
+    }
+}

@@ -1,0 +1,271 @@
+/* DIETYUKWEB/style/dashboard.css - KODE DASHBOARD ESTETIK JORE DAN SANGAT PANJANG */
+
+/* ======================================= */
+/* 1. LAYOUT & STRUCTURE (SIDEBAR & CONTENT) */
+/* ======================================= */
+.sidebar {
+    width: 280px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: linear-gradient(180deg, white, var(--color-bone-white)); /* Gradasi halus */
+    box-shadow: 6px 0 30px rgba(0, 0, 0, 0.05); /* Shadow lebih dalam */
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    animation: slideInLeft 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Animasi pantulan saat masuk */
+}
+
+.main-content {
+    margin-left: 280px;
+    padding: 45px; /* Padding lebih besar */
+    min-height: 100vh;
+    background-color: var(--color-background);
+    transition: margin-left 0.3s ease-in-out;
+}
+
+/* Logo dan Navigasi */
+.logo-area {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--color-dark-matcha);
+    margin-bottom: 50px;
+    text-align: center;
+    letter-spacing: -0.5px;
+}
+
+.main-nav a {
+    display: flex;
+    align-items: center;
+    padding: 14px 20px;
+    margin-bottom: 8px;
+    color: var(--color-medium-text);
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: var(--border-radius-md);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.main-nav a i {
+    font-size: 1.15rem;
+    margin-right: 15px;
+    width: 20px;
+}
+
+/* Efek Hover dan Active Link Sidebar - Lebih Dramatis */
+.main-nav a:hover {
+    background-color: var(--color-light-matcha);
+    color: var(--color-dark-text);
+    transform: translateX(8px); /* Efek slide yang menonjol */
+}
+
+.main-nav a.active {
+    background-color: var(--color-matcha);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(127, 176, 105, 0.5); /* Shadow yang dalam */
+    transform: scale(1.02); /* Sedikit membesar saat aktif */
+}
+.main-nav a.active i {
+    color: white;
+}
+
+.btn-logout {
+    margin-top: auto;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 25px !important;
+    color: #E74C3C !important;
+}
+.btn-logout:hover {
+    background-color: #fef0ef !important;
+    color: #C0392B !important;
+}
+
+
+/* ======================================= */
+/* 2. HEADER KONTEN UTAMA */
+/* ======================================= */
+.page-header {
+    margin-bottom: 40px;
+    animation: fadeIn 0.8s ease-out;
+}
+.page-header h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--color-dark-text);
+    margin-bottom: 5px;
+}
+.page-header p {
+    font-size: 1.05rem;
+    color: var(--color-medium-text);
+    opacity: 0.8;
+}
+
+
+/* ======================================= */
+/* 3. GRID UTAMA DASHBOARD */
+/* ======================================= */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.main-charts-area {
+    display: grid;
+    grid-template-columns: 2.2fr 1.3fr; /* Pembagian yang lebih modern */
+    gap: 30px;
+}
+
+.chart-card {
+    grid-column: span 1;
+}
+.chart-card.full-width {
+    grid-column: span 2;
+}
+
+
+/* ======================================= */
+/* 4. CARD DATA RINGKASAN (Summary Cards) - VISUAL & INTERAKTIF */
+/* ======================================= */
+.summary-card {
+    padding: 30px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+    border-left: 6px solid var(--color-matcha); /* Aksen warna tema */
+}
+
+.summary-card:hover {
+    background-color: #f7fff5; /* Warna hover sangat halus */
+    box-shadow: 0 10px 30px rgba(127, 176, 105, 0.15);
+    transform: translateY(-5px); /* Efek angkat yang jelas */
+}
+
+.summary-card .icon-box {
+    background-color: var(--color-matcha);
+    color: white;
+    padding: 10px;
+    border-radius: var(--border-radius-md);
+    font-size: 1.8rem;
+    height: 50px;
+    width: 50px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(127, 176, 105, 0.4);
+}
+
+.summary-card .data-info {
+    text-align: left;
+}
+
+.summary-card .value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--color-dark-text);
+    line-height: 1;
+}
+.summary-card .label {
+    font-size: 0.95rem;
+    color: var(--color-medium-text);
+    font-weight: 500;
+    margin-top: 5px;
+}
+
+/* ======================================= */
+/* 5. PROGRESS BAR (REVISI) */
+/* ======================================= */
+.progress-container {
+    padding: 30px;
+    /* Membuat card progress menonjol */
+    background-color: var(--color-bone-white); 
+    border: 1px solid var(--color-light-matcha);
+}
+
+.progress-item {
+    margin-bottom: 25px;
+}
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-dark-text);
+    margin-bottom: 8px;
+}
+.progress-bar-base {
+    background-color: #e8ede4; /* Warna dasar yang lebih lembut */
+    height: 12px;
+    border-radius: 6px;
+    overflow: hidden;
+}
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-light-matcha), var(--color-matcha)); /* Gradien pada progress */
+    transition: width 1s ease-out; 
+    box-shadow: 0 0 5px rgba(127, 176, 105, 0.6);
+}
+
+/* ======================================= */
+/* 6. RESPONSIVE (PENTING) */
+/* ======================================= */
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 25px;
+    }
+    .main-charts-area {
+        grid-template-columns: 1fr; 
+        gap: 25px;
+    }
+    .chart-card.full-width {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        box-shadow: none;
+        padding-top: 20px;
+    }
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+    .dashboard-grid {
+        grid-template-columns: 1fr; 
+    }
+    .page-header h2 {
+        font-size: 1.8rem;
+    }
+
+    /* ======================================= */
+/* 7. PERBAIKAN Z-INDEX DAN BUTTON LINK */
+/* ======================================= */
+
+/* Pastikan semua card utama memiliki z-index yang cukup */
+.card {
+    position: relative; /* Penting untuk z-index di dalamnya */
+    z-index: 1; 
+}
+
+/* Style khusus untuk link yang berfungsi sebagai tombol */
+.btn-primary.btn-link {
+    /* Mengambil semua styling dari .btn-primary di main.css */
+    text-decoration: none; /* Hilangkan garis bawah link */
+    line-height: 1; /* Konsistenkan tinggi teks */
+}
+
+/* Card Progress Container juga dijamin memiliki z-index yang baik */
+.progress-container {
+    z-index: 2; /* Sedikit lebih tinggi dari card lain */
+}
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard utama aplikasi diet dan kesehatan Dietyuk. Lacak kalori, progres, dan aktivitas harian Anda.">
+    <meta name="keywords" content="diet, kalori, kesehatan, dashboard, food log, olahraga, Keysha PPLG 2 2025">
+    <title>Beranda Dashboard | Dietyuk 🍵 - Keysha PPLG 2</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="../style/main.css">
+    <link rel="stylesheet" href="../style/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    
+</head>
+<body>
+    <aside class="sidebar animated-fade-in animated-delay-0" id="sidebar">
+        
+        <div class="logo-area">Dietyuk 🍵</div>
+        
+        <nav class="main-nav">
+            <a href="dashboard.html" class="active"><i class="fas fa-home"></i> Beranda Utama</a>
+            <a href="progres.html"><i class="fas fa-chart-line"></i> Jurnal Progres Mingguan</a>
+            <a href="info_makanan.html"><i class="fas fa-utensils"></i> Panduan Nutrisi & Resep</a>
+            <a href="log_kalori.html"><i class="fas fa-apple-alt"></i> Log Kalori Harian</a>
+            <a href="info_olahraga.html"><i class="fas fa-dumbbell"></i> Panduan Olahraga & Latihan</a> 
+            <a href="cek_kesehatan.html"><i class="fas fa-heartbeat"></i> Kalkulator Kesehatan (BMI/TDEE)</a>
+            <a href="pengaturan.html"><i class="fas fa-cog"></i> Konfigurasi & Profil Akun</a>
+            <a href="#" class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar Aplikasi</a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <p>Dibuat oleh</p>
+            <strong>Keysha PPLG 2 2025</strong>
+            <span class="version">Dietyuk v1.0</span>
+        </div>
+
+    </aside>
+
+    <main class="main-content" id="mainContent">
+        
+        <header class="page-header animated-fade-in animated-delay-1">
+            <h2>Selamat Datang Kembali, <span id="usernameDisplay">MatchaLover</span>!</h2> 
+            <p>Ringkasan harian dan statistik kunci perjalanan kesehatan Anda.</p>
+        </header>
+
+        <section class="dashboard-grid animated-fade-in animated-delay-2">
+            
+            <div class="summary-card card">
+                <div class="icon-box"><i class="fas fa-apple-alt"></i></div>
+                <div class="data-info">
+                    <div class="value matcha-text">850/1800</div>
+                    <div class="label">Kalori Hari Ini (kkal)</div>
+                </div>
+            </div>
+
+            <div class="summary-card card">
+                <div class="icon-box"><i class="fas fa-bullseye"></i></div>
+                <div class="data-info">
+                    <div class="value">68.5 kg</div>
+                    <div class="label">Berat Badan Saat Ini</div>
+                </div>
+            </div>
+            
+            <div class="summary-card card">
+                <div class="icon-box"><i class="fas fa-tint"></i></div>
+                <div class="data-info">
+                    <div class="value" id="summaryWaterValue">1.5 L</div>
+                    <div class="label">Target Air Minum</div>
+                </div>
+            </div>
+
+            <div class="summary-card card">
+                <div class="icon-box"><i class="fas fa-running"></i></div>
+                <div class="data-info">
+                    <div class="value">150 mnt</div>
+                    <div class="label">Olahraga Minggu Ini</div>
+                </div>
+            </div>
+            
+        </section>
+
+        <section class="main-charts-area animated-fade-in animated-delay-3">
+            
+            <div class="chart-card card">
+                <h3><i class="fas fa-chart-area matcha-text"></i> Perbandingan Kalori Mingguan</h3>
+                <div style="height: 350px; margin-top: 15px;">
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="card water-card progress-container">
+                <div class="card-header">
+                    <i class="fas fa-tint matcha-text"></i>
+                    <h4>Jadwal Minum Harian</h4>
+                </div>
+                <p class="water-target">Target Harian: <strong id="waterTargetDisplay">2000 ml (8 Gelas)</strong></p>
+                
+                <div class="water-progress-area">
+                    <div class="water-count-display">
+                        <span id="currentWaterIntake">0</span> / 2000 ml
+                    </div>
+                    <div class="water-progress-bar">
+                        <div id="waterProgressBar" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <p class="mt-4">Setiap gelas yang Anda minum adalah 250 ml.</p>
+                
+                <div class="water-buttons">
+                    <button id="addWaterBtn" class="btn-primary" style="margin-top: 15px; width: 100%;">
+                        <i class="fas fa-plus"></i> Tambah Gelas Air (250 ml)
+                    </button>
+                    <button id="resetWaterBtn" class="btn-link btn-secondary-small" style="margin-top: 10px; width: 100%; text-align: center;">Reset Hitungan Hari Ini</button>
+                </div>
+            </div>
+            
+            <div class="chart-card card progress-container full-width-macro">
+                <h3><i class="fas fa-tasks matcha-text"></i> Progress Nutrisi Harian (Macros)</h3>
+                <div class="progress-list-scroll">
+                    <div class="progress-item">
+                        <div class="progress-header"><span>Protein (Target 100g)</span><span>50%</span></div>
+                        <div class="progress-bar-base"><div class="progress-bar-fill" style="width: 50%;"></div></div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header"><span>Karbohidrat (Target 250g)</span><span>75%</span></div>
+                        <div class="progress-bar-base"><div class="progress-bar-fill" style="width: 75%;"></div></div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header"><span>Lemak (Target 60g)</span><span>30%</span></div>
+                        <div class="progress-bar-base"><div class="progress-bar-fill" style="width: 30%;"></div></div>
+                    </div>
+                </div>
+
+                <a href="log_kalori.html" class="btn-primary btn-link" style="margin-top: 25px; width: 100%; display: inline-block; text-align: center; z-index: 5;">
+                    <i class="fas fa-plus"></i> Cepat Log Makanan Sekarang!
+                </a>
+            </div>
+            
+        </section>
+
+        <section class="info-section animated-fade-in animated-delay-4">
+            <div class="card full-width-info">
+                <h3><i class="fas fa-lightbulb matcha-text"></i> Tips Harian Dietyuk:</h3>
+                <p><strong>Fokus Protein:</strong> Untuk membantu rasa kenyang lebih lama dan mendukung pembentukan otot, pastikan Anda mendapatkan sumber protein yang cukup di setiap waktu makan hari ini. Coba tambahkan telur atau tahu!</p>
+            </div>
+        </section>
+        
+    </main>
+
+    <script>
+        // Fungsi logout ini akan ditimpa oleh fungsi yang lebih lengkap di auth.js jika dipanggil
+        function logout() {
+             if (confirm("Apakah Anda yakin ingin keluar?")) {
+                localStorage.removeItem('dietyuk_loggedInUser');
+                window.location.href = "../index.html"; 
+            }
+        }
+    </script>
+    
+    <script src="../script/dashboard.js"></script>
+    
+</body>
+</html>

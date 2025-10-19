@@ -1,0 +1,113 @@
+/* DIETYUKWEB/style/info_makanan.css - KODE FINAL TABEL RAPI DAN ESTETIK */
+
+/* --- 1. Struktur Halaman Makanan --- */
+.food-info-section {
+    padding: 20px 0; 
+}
+
+.food-category-card {
+    margin-bottom: 35px;
+    padding: 30px;
+}
+
+.food-category-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--color-light-matcha);
+    padding-bottom: 10px;
+    color: var(--color-dark-text);
+}
+
+/* Alert Info */
+.alert-info {
+    background-color: rgba(127, 176, 105, 0.1);
+    color: var(--color-matcha);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+    border: 1px solid rgba(127, 176, 105, 0.3);
+}
+
+
+/* --- 2. Styling Tabel Nutrisi --- */
+.table-responsive {
+    overflow-x: auto; 
+    width: 100%;
+}
+
+.food-table {
+    width: 100%;
+    border-collapse: collapse; /* Kunci keruntutan tabel */
+    border-spacing: 0; 
+}
+
+/* Header Tabel */
+.food-table thead th {
+    background-color: var(--color-light-matcha);
+    color: var(--color-dark-text);
+    padding: 12px 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    position: sticky; 
+    top: 0;
+    z-index: 5;
+    text-align: left;
+}
+
+/* Alignment Khusus Header */
+.food-table thead th:not(:first-child) {
+    text-align: center;
+}
+
+/* Body Tabel (Isi Data) */
+.food-table tbody tr {
+    background-color: white;
+    transition: box-shadow 0.2s;
+    border-bottom: 1px solid #eee; /* Garis pemisah yang bersih */
+}
+
+/* Hover di Baris */
+.food-table tbody tr:hover {
+    background-color: #f7fff5; 
+    box-shadow: 0 2px 8px rgba(127, 176, 105, 0.1); 
+    cursor: default;
+}
+.food-table tbody tr:last-child {
+    border-bottom: none; 
+}
+
+
+/* Sel Data (TD) */
+.food-table tbody td {
+    padding: 15px 15px;
+    border: none;
+    font-size: 0.95rem;
+    color: #444;
+    vertical-align: middle; 
+}
+
+/* Kolom Nama Makanan */
+.food-table tbody tr td:first-child {
+    font-weight: 600;
+    color: var(--color-dark-text);
+    text-align: left !important;
+}
+
+/* Alignment Text (Untuk data numerik) */
+.text-center {
+    text-align: center !important;
+}
+
+/* Penyesuaian Responsif */
+@media (max-width: 600px) {
+    .food-category-card {
+        padding: 15px;
+    }
+    .food-table thead th, .food-table tbody td {
+        font-size: 0.75rem;
+        padding: 10px 8px;
+    }
+}

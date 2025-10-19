@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekomendasi Meal Plan | Dietyuk 🍵</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../style/main.css">
+    <link rel="stylesheet" href="../style/navbar.css"> 
+    <link rel="stylesheet" href="../style/rekomendasi.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="logo-text">Dietyuk 🍵</div>
+            <nav class="nav-links">
+                <a href="dashboard.html">🏠 Dashboard</a>
+                <a href="info_makanan.html">🍏 Info Makanan Diet</a>
+                <a href="info_olahraga.html">💪 Info Olahraga Harian</a>
+                <a href="jadwal_minum.html">💧 Jadwal Minum</a>
+                <a href="progres.html">📈 Hasil Progres</a>
+                <a href="rekomendasi.html" class="active">🍽️ Rekomendasi Makanan</a>
+                <a href="cek_kesehatan.html">🩺 Cek Kesehatan (BMI)</a>
+            </nav>
+            
+            <div class="spacer"></div>
+
+            <nav class="nav-links">
+                <a href="profil.html">👤 Profil</a>
+                <a href="../pengaturan.html">⚙️ Pengaturan Akun</a>
+            </nav>
+            
+            <div class="logout-btn-container">
+                <button onclick="logout()">Keluar</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h2>🍽️ Rekomendasi Meal Plan</h2>
+                <p>Temukan rencana makan harian yang sesuai dengan tujuan diet Anda.</p>
+            </header>
+            
+            <section class="recommendation-filter">
+                <div class="filter-controls">
+                    <button class="filter-btn active" data-filter="Semua">Semua Paket</button>
+                    <button class="filter-btn" data-filter="Protein Tinggi">Protein Tinggi</button>
+                    <button class="filter-btn" data-filter="Rendah Karbo">Rendah Karbo</button>
+                    <button class="filter-btn" data-filter="Vegan">Vegan</button>
+                </div>
+            </section>
+
+            <section class="recommendation-list grid-layout" id="recommendationContainer">
+                </section>
+        </main>
+    </div>
+
+    <script src="../script/auth.js"></script>
+    <script src="../script/main.js"></script>
+    <script src="../data/rekomendasi_makanan.js"></script>
+    <script src="../script/rekomendasi.js"></script>
+</body>
+</html>

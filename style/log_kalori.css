@@ -1,0 +1,207 @@
+/* DIETYUKWEB/style/log_kalori.css - ESTETIKA PENCATATAN KALORI */
+
+/* ======================================= */
+/* 1. LAYOUT GRID */
+/* ======================================= */
+.log-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; /* Ringkasan (Kiri) dan Form (Kanan) */
+    grid-template-areas: 
+        "summary form"
+        "history history"; /* Riwayat selalu full-width di bawah */
+    gap: 30px;
+}
+
+.calorie-summary { grid-area: summary; }
+.add-food-card { grid-area: form; }
+.history-card { grid-area: history; }
+
+/* Menyatukan form di 2 kolom */
+.half-width-group {
+    display: flex;
+    gap: 20px;
+}
+.form-group-half {
+    flex: 1;
+}
+
+/* ======================================= */
+/* 2. RINGKASAN KALORI (Progress Ring) */
+/* ======================================= */
+.calorie-summary {
+    text-align: center;
+    padding: 35px 20px;
+    border-left: 6px solid var(--color-matcha); 
+    background-color: var(--color-bone-white); 
+}
+.calorie-summary h3 {
+    font-size: 1.5rem;
+    color: var(--color-dark-matcha);
+    margin-bottom: 25px;
+}
+.calorie-data {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Styling SVG Progress Ring */
+.progress-ring {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin-bottom: 25px;
+}
+
+.ring-bg {
+    fill: none;
+    stroke: #E0E0E0;
+    stroke-width: 12;
+}
+
+.ring-progress {
+    fill: none;
+    stroke: var(--color-matcha);
+    stroke-width: 12;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+    transition: stroke-dashoffset 0.8s ease-in-out;
+}
+
+.value-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+#caloriesRemaining {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--color-dark-matcha);
+}
+.unit {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-medium-text);
+    margin-top: 5px;
+}
+
+.calorie-details {
+    text-align: left;
+    width: 100%;
+    padding: 10px 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-dark-text);
+    border-top: 1px dashed #E0E0E0;
+    padding-top: 20px;
+}
+.calorie-details .consumed {
+    color: var(--color-danger);
+}
+
+
+/* ======================================= */
+/* 3. RIWAYAT MAKANAN (Food History) */
+/* ======================================= */
+.history-card {
+    padding: 30px;
+}
+.history-card h3 {
+    margin-bottom: 20px;
+}
+.food-list {
+    list-style: none;
+    padding: 0;
+}
+
+.food-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s;
+}
+.food-item:hover {
+    background-color: var(--color-bone-white);
+}
+
+.food-name {
+    flex-grow: 1;
+    font-weight: 500;
+    color: var(--color-dark-text);
+    padding-left: 15px;
+}
+
+.food-meal-tag {
+    background-color: var(--color-light-matcha);
+    color: var(--color-dark-matcha);
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: var(--border-radius-sm);
+    font-weight: 600;
+    min-width: 85px;
+    text-align: center;
+}
+
+.food-calorie {
+    font-weight: 700;
+    color: var(--color-matcha);
+    margin-left: 20px;
+    min-width: 80px;
+    text-align: right;
+}
+
+.btn-delete {
+    background: none;
+    border: none;
+    color: var(--color-medium-text);
+    margin-left: 15px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.btn-delete:hover {
+    color: var(--color-danger);
+    transform: scale(1.1);
+}
+
+/* ======================================= */
+/* 4. RESPONSIVE */
+/* ======================================= */
+@media (max-width: 992px) {
+    .log-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "summary"
+            "form"
+            "history";
+    }
+    .half-width-group {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+@media (max-width: 600px) {
+    .food-item {
+        flex-wrap: wrap;
+        padding: 10px 0;
+    }
+    .food-meal-tag {
+        margin-right: 10px;
+        margin-bottom: 5px;
+    }
+    .food-name {
+        flex-basis: 100%;
+        padding-left: 0;
+        margin-bottom: 10px;
+    }
+    .food-calorie, .btn-delete {
+        margin-left: 0;
+        min-width: 0;
+    }
+}
